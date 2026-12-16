@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My IB Dashboard</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #ef4444;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #334155;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 6px solid var(--accent);
+    }
+    header h1 { font-size: 1.8rem; }
+    header p { color: #cbd5e1; max-width: 700px; margin: .5rem auto 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,.05);
+      border-top: 4px solid var(--accent);
+    }
+    .card h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 1rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.2rem;
+      transition: all .2s;
+    }
+    .link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .link-card strong { display: block; color: var(--primary); margin-bottom: .3rem; }
+    .link-card span { color: var(--muted); font-size: .9rem; }
+    input, textarea {
+      width: 100%;
+      padding: .6rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font: inherit;
+      margin-bottom: .6rem;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: .6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: .95rem;
+    }
+    button:hover { background: #dc2626; }
+    button.small { padding: .3rem .7rem; font-size: .8rem; background: #64748b; }
+    button.small:hover { background: #475569; }
+    .item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: .8rem;
+      margin-bottom: .6rem;
+    }
+    .item .meta { color: var(--muted); font-size: .85rem; }
+    .empty { color: var(--muted); font-style: italic; }
+    footer { text-align: center; margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📚 My IB Dashboard</h1>
+    <p>My subjects, deadlines and notes — all in one page, stored on my own device.</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>🔗 Useful links</h2>
+      <div class="grid">
+        <a class="link-card" href="https://www.ibo.org" target="_blank">
+          <strong>IBO</strong><span>Official IB site</span>
+        </a>
+        <a class="link-card" href="https://ibpublishing.ibo.org" target="_blank">
+          <strong>IB Publishing</strong><span>Programme resources</span>
+        </a>
+        <a class="link-card" href="https://managebac.com" target="_blank">
+          <strong>ManageBac</strong><span>Coursework & deadlines</span>
+        </a>
+        <a class="link-card" href="https://www.isr-school.de" target="_blank">
+          <strong>ISR</strong><span>School portal</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📅 Next exam</h2>
+      <input id="subject" placeholder="Subject (e.g. Maths AA)">
+      <input id="date" type="date">
+      <button onclick="addExam()">Add exam</button>
+      <div id="exams" style="margin-top:1rem;"></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Quick notes</h2>
+      <textarea id="note" placeholder="Jot something down..."></textarea>
+      <button onclick="addNote()">Add note</button>
+      <div id="notes" style="margin-top:1rem;"></div>
+    </div>
+
+  </div>
+
+  <footer>Data is stored only in this browser. Nothing is uploaded.</footer>
+
+  <script>
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+      catch (e) { return fallback; }
+    }
+    function save(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    function daysUntil(dateStr) {
+      const today = new Date(); today.setHours(0,0,0,0);
+      const d = new Date(dateStr); d.setHours(0,0,0,0);
+      return Math.round((d - today) / 86400000);
+    }
+
+    let exams = load('ib-exams', []);
+    function renderExams() {
+      const box = document.getElementById('exams');
+      const sorted = [...exams].sort((a,b) => new Date(a.date) - new Date(b.date));
+      if (!sorted.length) {
+        box.innerHTML = '<div class="empty">No exams yet.</div>';
+        return;
+      }
+      box.innerHTML = sorted.map(e => {
+        const d = daysUntil(e.date);
+        const label = d < 0 ? 'past' : d === 0 ? 'today' : d + ' day' + (d === 1 ? '' : 's') + ' left';
+        return `<div class="item"><strong>${e.subject}</strong>
+                <div class="meta">${e.date} — ${label}</div></div>`;
+      }).join('');
+    }
+    function addExam() {
+      const subject = document.getElementById('subject').value.trim();
+      const date = document.getElementById('date').value;
+      if (!subject || !date) return;
+      exams.push({ subject, date });
+      save('ib-exams', exams);
+      document.getElementById('subject').value = '';
+      document.getElementById('date').value = '';
+      renderExams();
+    }
+
+    let notes = load('ib-notes', []);
+    function renderNotes() {
+      const box = document.getElementById('notes');
+      if (!notes.length) {
+        box.innerHTML = '<div class="empty">No notes yet.</div>';
+        return;
+      }
+      box.innerHTML = notes.map((n, i) =>
+        `<div class="item">${n.replace(/\n/g, '<br>')}
+         <button class="small" onclick="deleteNote(${i})">Delete</button></div>`
+      ).join('');
+    }
+    function addNote() {
+      const text = document.getElementById('note').value.trim();
+      if (!text) return;
+      notes.unshift(text);
+      save('ib-notes', notes);
+      document.getElementById('note').value = '';
+      renderNotes();
+    }
+    function deleteNote(i) {
+      notes.splice(i, 1);
+      save('ib-notes', notes);
+      renderNotes();
+    }
+
+    renderExams();
+    renderNotes();
+  </script>
+</body>
+</html>
