@@ -1,206 +1,537 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My IB Dashboard</title>
-  <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #ef4444;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #334155;
-      --muted: #64748b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 60px;
-    }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 2rem 1rem;
-      text-align: center;
-      border-bottom: 6px solid var(--accent);
-    }
-    header h1 { font-size: 1.8rem; }
-    header p { color: #cbd5e1; max-width: 700px; margin: .5rem auto 0; }
-    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,.05);
-      border-top: 4px solid var(--accent);
-    }
-    .card h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 1rem; }
-    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .link-card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      background: var(--card);
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 1.2rem;
-      transition: all .2s;
-    }
-    .link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .link-card strong { display: block; color: var(--primary); margin-bottom: .3rem; }
-    .link-card span { color: var(--muted); font-size: .9rem; }
-    input, textarea {
-      width: 100%;
-      padding: .6rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font: inherit;
-      margin-bottom: .6rem;
-    }
-    textarea { min-height: 70px; resize: vertical; }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: .6rem 1.2rem;
-      border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: .95rem;
-    }
-    button:hover { background: #dc2626; }
-    button.small { padding: .3rem .7rem; font-size: .8rem; background: #64748b; }
-    button.small:hover { background: #475569; }
-    .item {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: .8rem;
-      margin-bottom: .6rem;
-    }
-    .item .meta { color: var(--muted); font-size: .85rem; }
-    .empty { color: var(--muted); font-style: italic; }
-    footer { text-align: center; margin-top: 3rem; color: var(--muted); font-size: .85rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My IB Dashboard</title>
+<style>
+:root{
+  color-scheme:light; --bg:#f6f7fc; --card:#fff; --text:#19213b; --muted:#606b83;
+  --line:#e2e5ef; --accent:#584ad4; --soft:#efedff; --shadow:0 3px 8px #24315606;
+}
+:root.dark{
+  color-scheme:dark; --bg:#101320; --card:#1a2031; --text:#f2f4ff; --muted:#b3bcd2;
+  --line:#31394e; --accent:#b4adff; --soft:#33305d; --shadow:none;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 'Segoe UI',Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.3;font-weight:600;font-size:14px;padding:10px 15px;border-radius:10px}
+button:hover,a:hover{color:var(--accent);background:var(--soft)}
+:focus-visible{outline:3px solid #9487ff;outline-offset:3px}
+svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{width:min(1140px,93%);margin:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.row,.between,nav,.brand,.date,.title{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.brand{font-size:21px;letter-spacing:-.7px;font-weight:750;white-space:nowrap}
+.brand svg{height:37px;width:37px;padding:6px;border-radius:11px;color:white;background:#6052e6}
+nav{align-self:stretch;gap:26px;margin-right:auto;margin-left:4%}
+nav a{display:flex;align-items:center;color:var(--muted);font-size:14px;font-weight:600;padding:0 4px;box-shadow:inset 0 -3px transparent}
+nav a.active,nav a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:none}
+.date{font-size:14px;font-weight:500;color:var(--muted)}
+.date svg{width:17px}
+header .wrap{min-height:74px}
+.icon{padding:8px;color:var(--muted)}
+#theme{border:1px solid var(--line);margin-left:9px}
+main.wrap{margin:32px auto 0;display:grid;grid-template-columns:1.85fr 1fr;gap:24px;align-items:start}
+section{min-width:0;scroll-margin-top:15px}
+.panel,dialog{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:23px;box-shadow:var(--shadow)}
+h2{font-size:20px;letter-spacing:-.55px;font-weight:680}
+.title svg{color:var(--accent);width:22px;height:22px}
+#courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
+.course{background:color-mix(in srgb,var(--ink) 8%,var(--card));border:1px solid color-mix(in srgb,var(--ink) 15%,var(--card));border-radius:15px;padding:15px;position:relative}
+.course .symbol{border-radius:11px;background:var(--ink);color:white;display:grid;place-items:center;width:37px;height:37px}
+.symbol svg{width:23px;height:23px}
+.course b{font-size:12px;letter-spacing:.5px;color:color-mix(in srgb,var(--ink) 75%,var(--text))}
+.dark .course b{color:var(--text)}
+.course h3{font-size:16px;letter-spacing:-.32px;margin:9px 0 7px;line-height:1.25}
+.course label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:600}
+select{max-width:100%;min-width:0;font-size:12px;border:0;border-radius:6px;background:var(--card);color:var(--text);padding:4px}
+#progress{color:var(--muted);font-size:13px}
+#focus{position:relative;overflow:hidden;border-radius:20px;isolation:isolate;background:#312f74;color:white;text-align:center;align-self:stretch;display:flex;flex-direction:column;align-items:center;padding:24px;min-height:350px}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:none}
+#focus h2{align-self:flex-start;font-size:18px}
+#focus h2 svg{color:#fff}
+#clock{font-size:clamp(60px,5.7vw,80px);letter-spacing:-3px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums;margin:32px 0 20px}
+#toggle{background:#fff;color:#302958;padding:12px 24px;border-radius:30px;min-width:122px}
+#reset{border-radius:50%;background:#27235660;color:white;border:1px solid #ffffff85;padding:11px}
+#focus button:hover{box-shadow:0 0 0 4px #ffffff38}
+#focus .row{justify-content:center}
+#timerStatus{font-size:14px;font-weight:600;margin-top:10px;text-shadow:0 1px 5px #34214c}
+.primary{background:#594ade;color:white}
+.primary:hover{background:#4738c6;color:white}
+.primary svg,.item svg,.actions svg{width:17px;height:17px}
+#examPanel,#notePanel{min-height:254px}
+.empty{display:grid;place-items:center;text-align:center;padding:28px 0 4px;gap:4px}
+.empty svg{width:52px;height:52px;color:var(--accent);background:var(--soft);border-radius:16px;padding:12px;margin-bottom:8px;stroke-width:1.5}
+small,.meta,footer{font-size:13px;color:var(--muted)}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14px;display:block;margin:8px 0 14px}
+textarea{resize:vertical;min-height:92px}
+#note{margin:17px 0 12px}
+.actions{gap:4px;flex-wrap:wrap}
+.actions button{font-size:13px;padding:6px 8px;color:var(--muted)}
+.actions button:hover{color:var(--accent)}
+.item{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.item p{white-space:pre-wrap}
+.item .actions{margin-top:5px}
+#notes:not(:empty){margin-top:15px}
+.group{margin:18px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.item .row{gap:2px;flex-shrink:0}
+.count{border-radius:8px;color:var(--accent);background:var(--soft);font-size:12px;font-weight:650;padding:5px 8px;white-space:nowrap}
+#links,footer,#warning{grid-column:1/-1}
+.linkgrid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:15px;gap:12px}
+.linkgrid a{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.linkgrid small{display:block}
+.linkgrid svg{color:var(--muted);width:17px}
+#research{color:var(--accent);padding:7px}
+footer{justify-content:center;padding-bottom:24px}
+footer svg{width:15px}
+dialog{width:min(440px,93%);color:var(--text);margin:auto}
+dialog::backdrop{background:#0d133674;backdrop-filter:blur(4px)}
+dialog h2{margin-bottom:16px}
+dialog label{font-size:14px;font-weight:600}
+dialog .row{justify-content:flex-end;margin-top:20px}
+#check label{display:flex;gap:12px;align-items:center;padding:9px 0}
+#check input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent);margin:0}
+#score,#warning{display:block;padding:12px;border-radius:10px;background:var(--soft);font-size:14px}
+#warning[hidden]{display:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--card);border-radius:12px;padding:13px 20px;max-width:94%;width:max-content;box-shadow:var(--shadow);z-index:5}
+#toast:empty{display:none}
+#toast button{margin-left:12px;border:1px solid currentColor;padding:5px 10px}
+@media(max-width:1020px){
+  nav{margin-left:8px;gap:15px}
+  main.wrap{gap:15px;grid-template-columns:1.8fr 1fr}
+  .panel{padding:17px}
+  .course{padding:11px}
+  #courses{gap:9px}
+  .course h3{font-size:14px}
+  .date{font-size:12px}
+  #focus{padding:18px}
+}
+@media(max-width:870px){
+  main.wrap{grid-template-columns:1fr;margin-top:18px}
+  header .wrap{flex-wrap:wrap;padding-top:14px}
+  nav{order:3;flex-basis:100%;margin:0;justify-content:space-around;height:44px;gap:4px}
+  .linkgrid{grid-template-columns:repeat(2,1fr)}
+  #focus{min-height:315px}
+  #clock{margin:13px 0 15px}
+  .course h3{font-size:16px}
+  #examPanel,#notePanel{min-height:auto}
+  .empty{padding:18px 0}
+}
+@media(max-width:600px){
+  .date{display:none}
+  #courses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course h3{font-size:14px}
+  .panel{padding:14px}
+  h2{font-size:17px}
+  .title{gap:6px}
+  #progress{font-size:11px}
+  .primary{padding:10px;font-size:13px}
+  .linkgrid{gap:7px}
+  .linkgrid a{padding:9px;font-size:14px}
+  .linkgrid small{font-size:11px}
+  nav a,#research{font-size:13px}
+  #research svg{display:none}
+  .item.between{flex-wrap:wrap}
+}
+@media(max-width:365px){.course{padding:8px}.course h3{min-height:35px}.title svg{display:none}.actions button{padding:6px 4px}}
+</style>
 </head>
-<body>
-
-  <header>
-    <h1>📚 My IB Dashboard</h1>
-    <p>My subjects, deadlines and notes — all in one page, stored on my own device.</p>
-  </header>
-
-  <div class="container">
-
-    <div class="card">
-      <h2>🔗 Useful links</h2>
-      <div class="grid">
-        <a class="link-card" href="https://www.ibo.org" target="_blank">
-          <strong>IBO</strong><span>Official IB site</span>
-        </a>
-        <a class="link-card" href="https://ibpublishing.ibo.org" target="_blank">
-          <strong>IB Publishing</strong><span>Programme resources</span>
-        </a>
-        <a class="link-card" href="https://managebac.com" target="_blank">
-          <strong>ManageBac</strong><span>Coursework & deadlines</span>
-        </a>
-        <a class="link-card" href="https://www.isr-school.de" target="_blank">
-          <strong>ISR</strong><span>School portal</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>📅 Next exam</h2>
-      <input id="subject" placeholder="Subject (e.g. Maths AA)">
-      <input id="date" type="date">
-      <button onclick="addExam()">Add exam</button>
-      <div id="exams" style="margin-top:1rem;"></div>
-    </div>
-
-    <div class="card">
-      <h2>📝 Quick notes</h2>
-      <textarea id="note" placeholder="Jot something down..."></textarea>
-      <button onclick="addNote()">Add note</button>
-      <div id="notes" style="margin-top:1rem;"></div>
-    </div>
-
+<body id="top">
+<header>
+  <div class="wrap between">
+    <h1 class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></svg>IB Dashboard</h1>
+    <nav aria-label="Dashboard">
+      <a href="#top" class="active">Overview</a><a href="#examPanel">Exams</a><a href="#notePanel">Notes</a><a href="#links">Resources</a>
+    </nav>
+    <div class="row"><span class="date"><i data-icon="calendar"></i><span id="today"></span></span><button class="icon" id="theme" aria-label="Toggle dark mode"></button></div>
   </div>
+</header>
+<main class="wrap">
+  <p id="warning" role="alert" hidden>Browser storage is unavailable or full. Recent changes may disappear on refresh. Export important notes before closing.</p>
+  <section class="panel">
+    <div class="between"><h2 class="title"><i data-icon="grid"></i>My subjects</h2><span id="progress"></span></div>
+    <div id="courses"></div>
+  </section>
+  <section id="focus" aria-label="Focus timer">
+    <svg id="scene" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#211e57"/><stop offset=".46" stop-color="#6653b5"/><stop offset=".68" stop-color="#c881bd"/><stop offset=".81" stop-color="#ffb78a"/><stop offset="1" stop-color="#fbda95"/></linearGradient>
+        <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#ffb59b"/><stop offset=".52" stop-color="#a679bc"/><stop offset="1" stop-color="#4f438b"/></linearGradient>
+        <radialGradient id="glow"><stop stop-color="#ffdc8f" stop-opacity=".85"/><stop offset="1" stop-color="#ff9e84" stop-opacity="0"/></radialGradient>
+        <path id="pine" d="M0 0-4 14-2 13-7 23-4 22-10 33-5 31-12 44-7 42-15 54-2 52-2 60H2V52L15 54 7 42 12 44 5 31 10 33 4 22 7 23 2 13 4 14Z"/>
+      </defs>
+      <rect width="400" height="400" fill="url(#sky)"/>
+      <g id="stars" fill="#fff"></g>
+      <g fill="#fff"><path d="M338 27l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z M56 132l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></g>
+      <circle cx="238" cy="298" r="115" fill="url(#glow)"/>
+      <circle cx="238" cy="298" r="32" fill="#ffe2a2"/>
+      <path fill="#ffc1a8" opacity=".55" d="M0 267l96-3 37 2-59 2ZM262 276l84-5 54 2-85 4ZM131 287l59-2 40 2Z"/>
+      <path fill="#9760a4" d="M0 249l41 5 30 16 24-5 48 27 26-9 38 22 15-3 12 5 19-9 17-2 31-21 22 4 45-30 32-1v100H0Z"/>
+      <path fill="#664b98" d="M0 225l33 12 28 28 50 12 38 23 36 7 32 19 43-16 31-7 43-31 16 2 50-37v97H0Z"/>
+      <path fill="url(#lake)" d="M0 324H400V400H0Z"/>
+      <path fill="#ffd7a8" d="M218 325h37l-21 3 14 2-45 1 34 2-12 3 42 1-41 2 18 2-40 1 31 2-16 4 41 2-41 1 16 3-48 1 37-3-9-5 9-5-39-3 40-2-18-3 17-4-21-2Z"/>
+      <path fill="#443578" d="M0 253l40 6 54 35 33 9 23 15 37 8 26 2-51 3-51 9-111 2ZM400 264l-57 26-29 18-51 17 81 5-60 6 116 6Z"/>
+      <g id="trees"></g>
+      <path fill="#251e53" d="M0 294q58 23 89 47l86 9-74 6-101 23ZM400 295l-61 36-79 12 140 5Z"/>
+      <path fill="#151535" d="M0 340l86 21 51 24 77 15H0ZM400 322l-36 17-78 20-54 8 23 5-100 28h245Z"/>
+      <g id="forest"></g>
+    </svg>
+    <h2 class="title"><i data-icon="timer"></i>Focus timer</h2>
+    <div id="clock" role="timer">25:00</div>
+    <div class="row"><button id="toggle"></button><button id="reset" title="Reset timer" aria-label="Reset timer"><i data-icon="reset"></i></button></div>
+    <div id="timerStatus" role="status"></div>
+  </section>
+  <section class="panel" id="examPanel">
+    <div class="between"><h2 class="title"><i data-icon="calendar"></i>Exam countdown</h2><button class="primary" id="addExam"><i data-icon="plus"></i>Add exam</button></div>
+    <div id="exams"></div>
+  </section>
+  <section class="panel" id="notePanel">
+    <h2 class="title"><i data-icon="note"></i>Quick notes</h2>
+    <form id="noteForm">
+      <textarea id="note" aria-label="New note" placeholder="Jot something down…" required></textarea>
+      <div class="between">
+        <div class="row actions">
+          <button type="button" id="import"><i data-icon="upload"></i>Import</button>
+          <input type="file" id="file" accept=".json,application/json" hidden style="display:none">
+          <button type="button" id="export"><i data-icon="download"></i>Export</button>
+        </div>
+        <button class="primary"><i data-icon="plus"></i>Add note</button>
+      </div>
+    </form>
+    <div id="notes"></div>
+  </section>
+  <section class="panel" id="links">
+    <div class="between"><h2 class="title"><i data-icon="link"></i>Useful links</h2><button id="research"><i data-icon="check"></i>Source checker</button></div>
+    <div class="linkgrid">
+      <a href="https://www.ibo.org/" target="_blank" rel="noopener noreferrer"><span><strong>IBO</strong><small>Official IB site</small></span><i data-icon="arrow"></i></a>
+      <a href="https://ibpublishing.ibo.org/" target="_blank" rel="noopener noreferrer"><span><strong>IB Publishing</strong><small>Programme resources</small></span><i data-icon="arrow"></i></a>
+      <a href="https://managebac.com/" target="_blank" rel="noopener noreferrer"><span><strong>ManageBac</strong><small>Coursework &amp; deadlines</small></span><i data-icon="arrow"></i></a>
+      <a href="https://lms.isr-school.com/" target="_blank" rel="noopener noreferrer"><span><strong>ISR</strong><small>School portal</small></span><i data-icon="arrow"></i></a>
+    </div>
+  </section>
+  <footer class="row"><i data-icon="lock"></i>Saved in this browser only</footer>
+</main>
+<dialog id="examDialog" aria-labelledby="examHeading">
+  <form id="examForm">
+    <h2 id="examHeading">Add exam</h2>
+    <label>Subject or paper<input id="subject" required placeholder="e.g. Maths AA Paper 1" list="choices" maxlength="120" autocomplete="off"></label>
+    <datalist id="choices"></datalist>
+    <label>Exam date<input type="date" id="date" min="1000-01-01" max="9999-12-31" required></label>
+    <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save exam</button></div>
+  </form>
+</dialog>
+<dialog id="check" aria-labelledby="sourceHeading">
+  <h2 id="sourceHeading">Source checker</h2>
+  <p class="meta">Tick each statement you can verify for this source.</p>
+  <label><input type="checkbox" value="20">The author has relevant expertise.</label>
+  <label><input type="checkbox" value="30">The evidence can be traced to its original source.</label>
+  <label><input type="checkbox" value="20">Independent sources support the key claims.</label>
+  <label><input type="checkbox" value="15">The date fits my research question.</label>
+  <label><input type="checkbox" value="15">Funding and possible conflicts are clear.</label>
+  <output id="score"></output>
+  <div class="row"><button id="clearScore">Reset</button><button class="primary" id="closeScore">Done</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const icons = {
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M10 2h4m-2 4V2m6 6 2-2m-8 8 3-4',
+  reset:'M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6',
+  plus:'M5 12h14M12 5v14', play:'M6 4v16l13-8Z',pause:'M8 5v14m8-14v14',
+  moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+  note:'M5 3h14q2 0 2 2v9l-7 7H5q-2 0-2-2V5q0-2 2-2Zm9 18v-7h7M7 8h10M7 12h4',
+  upload:'M4 15v5h16v-5M12 16V3M7 8l5-5 5 5',
+  download:'M4 15v5h16v-5M12 3v13M7 11l5 5 5-5',
+  check:'M9 12l2 2 5-5M12 2l9 4v6q0 6-9 10-9-4-9-10V6Z',
+  link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  arrow:'M6 18 18 6M6 6h12v12',
+  edit:'M4 16 17 3l4 4-13 13-5 1ZM14 6l4 4',
+  trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  maths:'M19 7V4H5l8 8-8 8h14v-3',
+  econ:'M4 20v-6m6 6V10m6 10v-7M3 10l6-6 5 4 7-6m-5 0h5v5',
+  code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  book:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14',
+  language:'M3 5h12M9 2v3M5 9q2 5 7 7M13 5Q11 14 3 17m9 4 5-12 5 12m-8-4h6',
+  atom:'M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0M4 4C10-2 26 14 20 20S-2 10 4 4ZM4 20C-2 14 14-2 20 4S10 26 4 20Z'
+};
+function icon(name){
+  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"'+(name==='play'?' fill="currentColor"':'')+'/></svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(i => i.outerHTML=icon(i.dataset.icon));
+function element(tag, text, style){
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(style) node.className=style;
+  return node;
+}
+function action(name, handler, symbol){
+  const button=element('button',name,symbol?'icon':'');
+  button.type='button';
+  if(symbol){
+    button.innerHTML=icon(symbol);
+    button.title=name;
+    button.setAttribute('aria-label',name);
+  }
+  button.onclick=handler;
+  return button;
+}
+// Only the fixed icons and landscape use SVG markup. User entries stay plain text.
+let seed=23;
+function random(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+for(let i=0;i<80;i++){
+  const star=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  star.setAttribute('cx',random()*400);
+  star.setAttribute('cy',random()*236);
+  star.setAttribute('r',.35+random()*.9);
+  star.setAttribute('opacity',.3+random()*.65);
+  $('stars').append(star);
+}
+function pines(layer, colour, start, end, gap, base, slope, max){
+  for(let x=start;x<end;x+=gap){
+    const tree=document.createElementNS('http://www.w3.org/2000/svg','use');
+    const y=base+slope*(x-start), size=(.18+random()*.82)*max;
+    tree.setAttribute('href','#pine');
+    tree.setAttribute('transform','translate('+x+' '+(y-55*size)+') scale('+size+')');
+    tree.setAttribute('fill',colour);
+    $(layer).append(tree);
+  }
+}
+pines('trees','#251e53',0,92,4,300,.5,.75);
+pines('trees','#251e53',340,401,4,336,-.55,.65);
+pines('forest','#151535',0,120,6,349,.3,1.3);
+pines('forest','#151535',300,407,6,365,-.36,1.5);
+function load(key,fallback){
+  try{return JSON.parse(localStorage.getItem(key)) ?? fallback}
+  catch{ $('warning').hidden=false; return fallback }
+}
+function save(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value))}
+  catch{ $('warning').hidden=false }
+}
+let fade;
+function notify(text,undo){
+  clearTimeout(fade);
+  $('toast').textContent=text;
+  if(undo) $('toast').append(action('Undo',()=>{undo(); $('toast').replaceChildren()}));
+  fade=setTimeout(()=>$('toast').replaceChildren(),6500);
+}
+function theme(dark){
+  document.documentElement.classList.toggle('dark',dark);
+  $('theme').innerHTML=icon(dark?'sun':'moon');
+  $('theme').setAttribute('aria-pressed',String(dark));
+  $('theme').title=dark?'Use light mode':'Use dark mode';
+}
+theme(load('ib-dark',false));
+$('theme').onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  theme(dark); save('ib-dark',dark);
+};
+function highlight(){
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(location.hash||'#top')));
+}
+window.addEventListener('hashchange',highlight);
+highlight();
 
-  <footer>Data is stored only in this browser. Nothing is uploaded.</footer>
+// Each IA status belongs to one subject.
+const courses=[
+  ['Maths AA','HL','maths','#7352de'], ['Economics','HL','econ','#178671'],
+  ['Computer Science','HL','code','#3376d8'], ['English A','SL','book','#d66b28'],
+  ['German B','SL','language','#c44c7d'], ['Physics','SL','atom','#087eab']
+];
+const statusList=['Not started','Planning','In progress','Draft ready','Submitted'];
+const ia=load('ib-ia',{});
+function progress(){
+  const done=courses.filter(([name])=>ia[name]==='Submitted').length;
+  $('progress').textContent=done+' / '+courses.length+' IAs submitted';
+}
+for(const [name,level,symbol,colour] of courses){
+  const card=element('article',undefined,'course');
+  card.style.setProperty('--ink',colour);
+  const top=element('div',undefined,'between');
+  const badge=element('span',undefined,'symbol');
+  badge.innerHTML=icon(symbol);
+  top.append(badge,element('b',level));
+  const label=element('label','IA');
+  const select=element('select');
+  select.setAttribute('aria-label',name+' IA status');
+  for(const s of statusList) select.add(new Option(s,s,false,s===ia[name]));
+  select.onchange=()=>{ia[name]=select.value;save('ib-ia',ia);progress()};
+  label.append(select);
+  card.append(top,element('h3',name),label);
+  $('courses').append(card);
+  $('choices').append(new Option(name+' '+level));
+}
+progress();
 
-  <script>
-    function load(key, fallback) {
-      try { return JSON.parse(localStorage.getItem(key)) || fallback; }
-      catch (e) { return fallback; }
+// Count local calendar days so a change of time zone offset does not shift a date.
+function daysUntil(dateStr){
+  const now=new Date();
+  const start=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  return (Date.parse(dateStr+'T00:00:00Z')-start)/86400000;
+}
+let exams=load('ib-exams',[]);
+let editing=-1;
+function renderExams(){
+  $('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const box=$('exams');
+  box.replaceChildren();
+  const sorted=exams.map((exam,i)=>({...exam,i,days:daysUntil(exam.date)})).sort((a,b)=>a.days-b.days);
+  if(!sorted.some(e=>e.days>=0)){
+    const empty=element('div',undefined,'empty');
+    empty.innerHTML=icon('calendar');
+    empty.append(element('strong','No upcoming exams'),element('small','Add an exam to start your countdown.'));
+    box.append(empty);
+  }
+  const groups=['Today','Next 7 days','Later','Past exams'];
+  groups.forEach((name,index)=>{
+    const entries=sorted.filter(e=>(e.days<0?3:e.days===0?0:e.days<=7?1:2)===index);
+    if(!entries.length)return;
+    box.append(element('h3',name,'group'));
+    if(index===3)entries.reverse();
+    for(const e of entries){
+      const item=element('div',undefined,'item between');
+      const info=element('div');
+      const date=new Date(e.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+      info.append(element('strong',e.subject),element('div',date,'meta'));
+      const right=element('div',undefined,'row');
+      const label=e.days<0?'Past':e.days===0?'Today':e.days===1?'Tomorrow':e.days+' days left';
+      right.append(element('span',label,'count'),action('Edit exam',()=>openExam(e.i),'edit'),
+        action('Delete exam',()=>removeEntry(exams,e.i,'ib-exams',renderExams,'Exam'),'trash'));
+      item.append(info,right);
+      box.append(item);
     }
-    function save(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
-    }
-    function daysUntil(dateStr) {
-      const today = new Date(); today.setHours(0,0,0,0);
-      const d = new Date(dateStr); d.setHours(0,0,0,0);
-      return Math.round((d - today) / 86400000);
-    }
+  });
+}
+function removeEntry(list,index,key,draw,type){
+  const [removed]=list.splice(index,1);
+  save(key,list);draw();
+  notify(type+' deleted',()=>{list.splice(index,0,removed);save(key,list);draw()});
+}
+function openExam(i=-1){
+  editing=i;
+  $('examHeading').textContent=i===-1?'Add exam':'Edit exam';
+  $('subject').value=exams[i]?.subject||'';
+  $('date').value=exams[i]?.date||'';
+  $('examDialog').showModal();
+}
+$('addExam').onclick=()=>openExam();
+$('cancel').onclick=()=>$('examDialog').close();
+$('examForm').onsubmit=event=>{
+  event.preventDefault();
+  const subject=$('subject').value.trim(), date=$('date').value;
+  if(!subject){$('subject').focus();return}
+  if(editing===-1) exams.push({subject,date});
+  else exams[editing]={subject,date};
+  save('ib-exams',exams);renderExams();$('examDialog').close();
+};
+renderExams();
+let currentDay=new Date().toDateString();
+function checkDate(){
+  const day=new Date().toDateString();
+  if(day!==currentDay){currentDay=day;renderExams()}
+}
+setInterval(checkDate,30000);
+document.addEventListener('visibilitychange',checkDate);
 
-    let exams = load('ib-exams', []);
-    function renderExams() {
-      const box = document.getElementById('exams');
-      const sorted = [...exams].sort((a,b) => new Date(a.date) - new Date(b.date));
-      if (!sorted.length) {
-        box.innerHTML = '<div class="empty">No exams yet.</div>';
-        return;
-      }
-      box.innerHTML = sorted.map(e => {
-        const d = daysUntil(e.date);
-        const label = d < 0 ? 'past' : d === 0 ? 'today' : d + ' day' + (d === 1 ? '' : 's') + ' left';
-        return `<div class="item"><strong>${e.subject}</strong>
-                <div class="meta">${e.date} — ${label}</div></div>`;
-      }).join('');
-    }
-    function addExam() {
-      const subject = document.getElementById('subject').value.trim();
-      const date = document.getElementById('date').value;
-      if (!subject || !date) return;
-      exams.push({ subject, date });
-      save('ib-exams', exams);
-      document.getElementById('subject').value = '';
-      document.getElementById('date').value = '';
-      renderExams();
-    }
+// Keep the starter's array of note strings for compatibility.
+let notes=load('ib-notes',[]);
+function renderNotes(){
+  $('notes').replaceChildren();
+  notes.forEach((text,i)=>{
+    const item=element('div',undefined,'item');
+    const buttons=element('div',undefined,'row actions');
+    const edit=action('Edit',()=>{
+      const area=element('textarea');
+      area.value=notes[i];
+      area.setAttribute('aria-label','Edit note');
+      const apply=action('Save',()=>{
+        if(!area.value.trim()){area.focus();return}
+        notes[i]=area.value.trim();save('ib-notes',notes);renderNotes();
+      });
+      buttons.replaceChildren(apply,action('Cancel',renderNotes));
+      item.replaceChildren(area,buttons);area.focus();
+    });
+    buttons.append(edit,action('Delete',()=>removeEntry(notes,i,'ib-notes',renderNotes,'Note')));
+    item.append(element('p',text),buttons);$('notes').append(item);
+  });
+}
+$('noteForm').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('note').value.trim();
+  if(!text){$('note').focus();return}
+  notes.unshift(text);
+  save('ib-notes',notes);$('note').value='';renderNotes();
+};
+$('export').onclick=()=>{
+  const blob=new Blob([JSON.stringify(notes,null,2)],{type:'application/json'});
+  const link=element('a');
+  link.href=URL.createObjectURL(blob);link.download='ib-notes.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  event.target.value='';
+  if(file.size>5000000)return notify('Choose a notes file smaller than 5 MB.');
+  try{
+    const data=JSON.parse(await file.text());
+    if(!Array.isArray(data)||!data.every(t=>typeof t==='string'&&t.trim()))throw Error();
+    const existing=new Set(notes);
+    const added=[...new Set(data)].filter(t=>!existing.has(t));
+    notes=added.concat(notes);save('ib-notes',notes);renderNotes();
+    notify(added.length+' new note'+(added.length===1?'':'s')+' imported');
+  }catch{notify('Choose a JSON file containing a list of notes.')}
+};
+renderNotes();
 
-    let notes = load('ib-notes', []);
-    function renderNotes() {
-      const box = document.getElementById('notes');
-      if (!notes.length) {
-        box.innerHTML = '<div class="empty">No notes yet.</div>';
-        return;
-      }
-      box.innerHTML = notes.map((n, i) =>
-        `<div class="item">${n.replace(/\n/g, '<br>')}
-         <button class="small" onclick="deleteNote(${i})">Delete</button></div>`
-      ).join('');
-    }
-    function addNote() {
-      const text = document.getElementById('note').value.trim();
-      if (!text) return;
-      notes.unshift(text);
-      save('ib-notes', notes);
-      document.getElementById('note').value = '';
-      renderNotes();
-    }
-    function deleteNote(i) {
-      notes.splice(i, 1);
-      save('ib-notes', notes);
-      renderNotes();
-    }
+// An absolute finish time keeps the timer accurate in a background tab.
+const duration=25*60;
+const timer=load('ib-focus',{end:0,left:duration});
+function drawTimer(){
+  if(timer.end){
+    timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));
+    if(!timer.left){timer.end=0;save('ib-focus',timer)}
+  }
+  const stamp=String(Math.floor(timer.left/60)).padStart(2,'0')+':'+String(timer.left%60).padStart(2,'0');
+  if($('clock').textContent!==stamp)$('clock').textContent=stamp;
+  const label=timer.end?'Pause':timer.left===0?'Restart':timer.left<duration?'Resume':'Start';
+  if($('toggle').textContent!==label){
+    $('toggle').innerHTML=icon(timer.end?'pause':'play')+label;
+    $('timerStatus').textContent=timer.left===0?'Session complete. Take a break.':'';
+  }
+  document.title=timer.end?stamp+' · My IB Dashboard':'My IB Dashboard';
+}
+$('toggle').onclick=()=>{
+  drawTimer();
+  if(!timer.left)timer.left=duration;
+  timer.end=timer.end?0:Date.now()+timer.left*1000;
+  save('ib-focus',timer);drawTimer();
+};
+$('reset').onclick=()=>{timer.end=0;timer.left=duration;save('ib-focus',timer);drawTimer()};
+drawTimer();
+setInterval(()=>{if(timer.end)drawTimer()},250);
 
-    renderExams();
-    renderNotes();
-  </script>
+const checks=[...document.querySelectorAll('#check input')];
+function score(){
+  const total=checks.reduce((sum,c)=>sum+(c.checked?Number(c.value):0),0);
+  const verdict=total>=80&&checks[1].checked?'Strong candidate. Verify the claims you cite.':total>=50?'Check the evidence before citing.':'Look for better supporting evidence.';
+  $('score').textContent=total+'/100 · '+verdict;
+}
+$('research').onclick=()=>{score();$('check').showModal()};
+$('check').onchange=score;
+$('clearScore').onclick=()=>{checks.forEach(c=>c.checked=false);score()};
+$('closeScore').onclick=()=>$('check').close();
+</script>
 </body>
 </html>
